@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Online Registration</title>
+    
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdfa; /* Teal-50 */
+            background-image: radial-gradient(#ccfbf1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Custom print styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background-color: white; background-image: none; }
+            #receipt { border: none; box-shadow: none; margin: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-teal-800 text-white shadow-lg no-print sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-600 p-2 rounded-lg">
+                    <i class="fas fa-university text-xl"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight">EduTech University</span>
+            </div>
+            <div class="hidden sm:block text-sm font-medium bg-teal-900/50 px-3 py-1 rounded-full border border-teal-600">
+                Fall 2025 Admissions
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-10 max-w-4xl">
+        
+        <!-- Registration Form Section -->
+        <div id="form-container" class="bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-300 hover:shadow-emerald-900/10 border border-slate-100">
+            <!-- Header with Gradient -->
+            <div class="bg-gradient-to-r from-teal-600 to-emerald-600 p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 text-white opacity-10">
+                    <i class="fas fa-certificate text-9xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold relative z-10">Student Application</h2>
+                <p class="text-teal-50 mt-2 relative z-10 text-lg opacity-90">Begin your journey with us today.</p>
+            </div>
+
+            <form id="registrationForm" class="p-8 md:p-10 space-y-8">
+                <!-- Section: Identity -->
+                <div>
+                    <h3 class="text-teal-700 font-semibold mb-4 flex items-center border-b pb-2 border-slate-100">
+                        <i class="fas fa-user-circle mr-2"></i> Personal Details
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- First Name -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">First Name</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-teal-500 transition-colors">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" name="firstName" required class="pl-10 w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none" placeholder="Jane">
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">Last Name</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-teal-500 transition-colors">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" name="lastName" required class="pl-10 w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none" placeholder="Smith">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Contact -->
+                <div>
+                    <h3 class="text-teal-700 font-semibold mb-4 flex items-center border-b pb-2 border-slate-100">
+                        <i class="fas fa-address-card mr-2"></i> Contact Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">Email Address</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-teal-500 transition-colors">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input type="email" name="email" required class="pl-10 w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none" placeholder="jane.smith@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">Phone Number</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-teal-500 transition-colors">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input type="tel" name="phone" required class="pl-10 w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none" placeholder="+1 (555) 000-0000">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Academics -->
+                <div>
+                    <h3 class="text-teal-700 font-semibold mb-4 flex items-center border-b pb-2 border-slate-100">
+                        <i class="fas fa-graduation-cap mr-2"></i> Academic Preferences
+                    </h3>
+                    
+                    <!-- Course Selection -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-600 mb-1.5">Program of Interest</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-teal-500 transition-colors">
+                                <i class="fas fa-book-open"></i>
+                            </span>
+                            <select name="course" required class="pl-10 w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none appearance-none">
+                                <option value="" disabled selected>Select a program...</option>
+                                <option value="Computer Science">B.Sc. Computer Science</option>
+                                <option value="Business Administration">B.A. Business Administration</option>
+                                <option value="Data Science">M.S. Data Science</option>
+                                <option value="Graphic Design">B.A. Graphic Design</option>
+                                <option value="Environmental Science">B.Sc. Environmental Science</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gender Radio -->
+                    <div class="mb-6">
+                        <span class="block text-sm font-semibold text-slate-600 mb-3">Gender</span>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gender" value="Male" class="peer sr-only" required>
+                                <div class="px-5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white peer-checked:bg-teal-600 peer-checked:text-white peer-checked:border-teal-600 peer-checked:shadow-md transition-all">
+                                    <i class="fas fa-male mr-2"></i> Male
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gender" value="Female" class="peer sr-only">
+                                <div class="px-5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white peer-checked:bg-teal-600 peer-checked:text-white peer-checked:border-teal-600 peer-checked:shadow-md transition-all">
+                                    <i class="fas fa-female mr-2"></i> Female
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gender" value="Other" class="peer sr-only">
+                                <div class="px-5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white peer-checked:bg-teal-600 peer-checked:text-white peer-checked:border-teal-600 peer-checked:shadow-md transition-all">
+                                    <i class="fas fa-user-friends mr-2"></i> Other
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1.5">Address</label>
+                        <textarea name="address" rows="3" class="w-full rounded-xl border-slate-300 border bg-slate-50 p-3 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all outline-none" placeholder="Please enter your full mailing address"></textarea>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="pt-6 border-t border-slate-100 flex items-center justify-end space-x-4">
+                    <button type="reset" class="px-6 py-3 border border-slate-300 text-slate-600 font-semibold rounded-xl hover:bg-slate-50 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-400 transition">
+                        Reset Form
+                    </button>
+                    <button type="submit" class="group relative px-8 py-3 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition transform hover:-translate-y-0.5 active:scale-95 overflow-hidden">
+                        <span class="relative z-10 flex items-center">
+                            Submit Application <i class="fas fa-paper-plane ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success/Receipt Section (Hidden by default) -->
+        <div id="receipt" class="hidden bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100 relative">
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-emerald-50 rounded-full opacity-50 z-0 pointer-events-none"></div>
+            
+            <div class="p-10 text-center border-b border-slate-100 relative z-10">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce shadow-inner">
+                    <i class="fas fa-check-circle text-4xl text-emerald-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800">Registration Successful!</h2>
+                <p class="text-slate-500 mt-2">Your application has been received. Please save this receipt.</p>
+                
+                <div class="mt-6 inline-block bg-slate-50 px-6 py-2 rounded-full border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">Reference ID</span>
+                    <span class="font-mono text-xl text-teal-600 font-bold tracking-widest">#APP-<span id="ref-id"></span></span>
+                </div>
+            </div>
+
+            <div class="p-10 bg-gradient-to-b from-white to-slate-50">
+                <h3 class="text-lg font-bold text-teal-800 mb-6 flex items-center">
+                    <i class="fas fa-list-alt mr-2"></i> Application Summary
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+                    <div class="border-l-4 border-teal-500 pl-4">
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-1">Applicant Name</span>
+                        <span id="out-name" class="font-semibold text-slate-800 text-lg"></span>
+                    </div>
+                    <div class="border-l-4 border-emerald-500 pl-4">
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-1">Selected Program</span>
+                        <span id="out-course" class="font-bold text-emerald-700 text-lg"></span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-1">Email Address</span>
+                        <span id="out-email" class="font-medium text-slate-700 flex items-center"><i class="far fa-envelope mr-2 text-slate-400"></i><span class="text-content"></span></span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-1">Phone Contact</span>
+                        <span id="out-phone" class="font-medium text-slate-700 flex items-center"><i class="fas fa-mobile-alt mr-2 text-slate-400"></i><span class="text-content"></span></span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-1">Gender</span>
+                        <span id="out-gender" class="inline-block px-3 py-1 bg-slate-200 rounded text-slate-700 text-sm font-semibold"></span>
+                    </div>
+                    <div class="md:col-span-2 bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                        <span class="block text-slate-400 uppercase text-[10px] font-bold tracking-widest mb-2">Mailing Address</span>
+                        <span id="out-address" class="text-slate-600 leading-relaxed block"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-slate-800 flex justify-center space-x-4 no-print">
+                <button onclick="window.print()" class="flex items-center px-6 py-3 bg-white text-slate-900 font-bold rounded-lg hover:bg-slate-200 transition shadow-lg">
+                    <i class="fas fa-print mr-2 text-teal-600"></i> Print Receipt
+                </button>
+                <button onclick="location.reload()" class="flex items-center px-6 py-3 border border-slate-600 text-slate-300 font-medium rounded-lg hover:text-white hover:border-white transition">
+                    <i class="fas fa-redo-alt mr-2"></i> New Application
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-8 text-slate-400 text-sm no-print">
+        <p>&copy; 2025 EduTech University. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="#" class="hover:text-teal-600 transition">Privacy Policy</a>
+            <span class="text-slate-300">|</span>
+            <a href="#" class="hover:text-teal-600 transition">Terms of Service</a>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        $(document).ready(function() {
+            // Intercept form submission
+            $('#registrationForm').on('submit', function(e) {
+                e.preventDefault(); 
+
+                // 1. Gather Data
+                const formData = {
+                    firstName: $('input[name="firstName"]').val(),
+                    lastName: $('input[name="lastName"]').val(),
+                    email: $('input[name="email"]').val(),
+                    phone: $('input[name="phone"]').val(),
+                    course: $('select[name="course"]').val(),
+                    gender: $('input[name="gender"]:checked').val(),
+                    address: $('textarea[name="address"]').val()
+                };
+
+                // 2. Generate Random Reference ID
+                const refId = Math.floor(100000 + Math.random() * 900000);
+
+                // 3. Populate Receipt
+                $('#ref-id').text(refId);
+                $('#out-name').text(`${formData.firstName} ${formData.lastName}`);
+                $('#out-email .text-content').text(formData.email);
+                $('#out-phone .text-content').text(formData.phone);
+                $('#out-course').text(formData.course);
+                $('#out-gender').text(formData.gender);
+                $('#out-address').text(formData.address || 'N/A');
+
+                // 4. UI Transition
+                $('#form-container').fadeOut(300, function() {
+                    $('#receipt').removeClass('hidden').hide().fadeIn(500);
+                    // Scroll to top of receipt smoothly
+                    $('html, body').animate({
+                        scrollTop: $("#receipt").offset().top - 100
+                    }, 500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
